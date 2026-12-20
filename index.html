@@ -1,0 +1,149 @@
+<!DOCTYPE html>
+<html lang="ja">
+<link rel="manifest" href="manifest.json">
+
+<meta name="theme-color" content="#2563eb">
+
+<meta name="apple-mobile-web-app-capable" content="yes">    
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport"
+          content="width=device-width, initial-scale=1.0">
+
+    <title>卓球分析アプリ</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+    <section id="home">
+        <h1>卓球分析アプリ</h1>
+
+        <button onclick="openSetup()">
+            プレー別ミス分析
+        </button>
+
+        <button onclick="showScreen('players')">
+            選手管理
+        </button>
+
+        <button onclick="showScreen('techniques')">
+            技術管理
+        </button>
+
+        <div class="info">
+            未送信の記録：<span id="pendingCount">0</span>件
+        </div>
+    </section>
+
+
+    <section id="players" hidden>
+        <h1>選手管理</h1>
+
+        <input id="newPlayer" placeholder="選手名">
+
+        <button onclick="addPlayer()">選手登録</button>
+
+        <div id="playerList" class="list"></div>
+
+        <button class="secondary" onclick="showScreen('home')">
+            戻る
+        </button>
+    </section>
+
+
+    <section id="techniques" hidden>
+        <h1>技術管理</h1>
+
+        <input id="newTechnique" placeholder="技術名">
+
+        <button onclick="addTechnique()">技術登録</button>
+
+        <div id="techniqueList" class="list"></div>
+
+        <button class="secondary" onclick="showScreen('home')">
+            戻る
+        </button>
+    </section>
+
+
+    <section id="setup" hidden>
+        <h1>記録設定</h1>
+
+        <label>選手</label>
+        <select id="player"></select>
+
+        <label>打球面</label>
+        <select id="side">
+            <option value="forehand">フォア</option>
+            <option value="backhand">バック</option>
+        </select>
+
+        <label>技術</label>
+        <select id="technique"></select>
+
+        <button onclick="startRecord()">記録開始</button>
+
+        <button class="secondary" onclick="showScreen('home')">
+            戻る
+        </button>
+    </section>
+
+
+    <section id="record" hidden>
+        <h2 id="recordTitle"></h2>
+
+        <div class="total">
+            総打球数
+            <strong id="totalCount">0</strong>
+        </div>
+
+        <div class="record-grid">
+
+            <button class="success" onclick="addShot('success')">
+                成功
+                <strong id="successCount">0</strong>
+            </button>
+
+            <button class="error" onclick="addShot('net')">
+                ネット
+                <strong id="netCount">0</strong>
+            </button>
+
+            <button class="error" onclick="addShot('over')">
+                オーバー
+                <strong id="overCount">0</strong>
+            </button>
+
+            <button class="error" onclick="addShot('miss')">
+                空振り
+                <strong id="missCount">0</strong>
+            </button>
+
+        </div>
+
+        <button class="secondary" onclick="undoShot()">
+            1球取り消し
+        </button>
+
+        <button onclick="finishRecord()">記録終了</button>
+    </section>
+
+
+    <section id="complete" hidden>
+        <h1>記録完了</h1>
+
+        <div id="completeMessage" class="info"></div>
+
+        <button onclick="openSetup()">続けて記録する</button>
+
+        <button class="secondary" onclick="showScreen('home')">
+            ホームへ
+        </button>
+    </section>
+
+    <script src="record.js"></script>
+
+</body>
+</html>
